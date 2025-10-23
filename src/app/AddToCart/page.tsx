@@ -9,7 +9,7 @@ import { getCartItem, removeItems, updateQuantity } from "@/app/action/action";
 import Image from "next/image";
 
 
-export default function addToCart () {
+export default function AddToCart () {
   const [cartItem, setCartItem] = useState<Product[]>([]);
 
   useEffect(() => {

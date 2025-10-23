@@ -1,29 +1,27 @@
-"use client"
+
+"use client";
+
 import { useRouter } from "next/navigation";
-import React, { useState, useEffect } from "react"
-import Product from "@/app/types/Product"
-import { client } from "@/sanity/lib/client"
-import { groq } from "next-sanity"
-import Image from "next/image"
-import { addToCart } from "@/app/action/action"
-import swal from "sweetalert2"
+import React, { useState, useEffect } from "react";
+import Product from "@/app/types/Product";
+import { client } from "@/sanity/lib/client";
+import { groq } from "next-sanity";
+import Image from "next/image";
+import { addToCart } from "@/app/action/action";
+import swal from "sweetalert2";
 
-interface Prop {
-  params: Promise<{ slug: string }>
-}
+const Page = ({ params }: any) => {
+  const { slug } = params;
 
-const Page = ({ params }: Prop) => {
-  const { slug } = React.use(params)  
 
-  const [product, setProduct] = useState<Product | null>(null)
+  const [product, setProduct] = useState<Product | null>(null);
   const router = useRouter();
-  const [count, setcount] = useState(1)
-   const increment = () =>{
-       setcount (count+1)
-   }
-   const decrement = ()=>{
-       if (count > 1) setcount(count - 1)
-   } 
+  const [count, setCount] = useState(1);
+
+  const increment = () => setCount(count + 1);
+  const decrement = () => {
+    if (count > 1) setCount(count - 1);
+  };
 
   useEffect(() => {
     async function fetchProduct() {
@@ -36,31 +34,30 @@ const Page = ({ params }: Prop) => {
           description
         }`,
         { slug }
-      )
-      setProduct(singleProduct)
+      );
+      setProduct(singleProduct);
     }
-    fetchProduct()
-  }, [slug])
+    fetchProduct();
+  }, [slug]);
 
   const handleAddToCart = (e: React.MouseEvent) => {
-    e.preventDefault()
-    router.push("/AddToCart"); 
+    e.preventDefault();
 
-    
+    if (!product) return;
+
+    addToCart(product);
+    router.push("/AddToCart");
+
     swal.fire({
-      position:"top-right",
+      position: "top-right",
       title: `${product.name} is added to the cart`,
       icon: "success",
       timer: 1000,
-      showConfirmButton: false
-    })
-        addToCart(product)
-  }
- 
+      showConfirmButton: false,
+    });
+  };
 
-  if (!product) return <p>Loading...</p>
-
-
+  if (!product) return <p>Loading...</p>;
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-start px-8 md:px-16 py-16">
@@ -78,27 +75,29 @@ const Page = ({ params }: Prop) => {
         <h1 className="font-bold text-2xl md:text-3xl text-gray-800">
           {product.name}
         </h1>
-        <p className="text-2xl font-semibold text-red-600">{product.price}$</p>
+        <p className="text-2xl font-semibold text-red-600">
+          {product.price}$
+        </p>
         <p className="text-base leading-relaxed text-gray-600">
           {product.description}
         </p>
 
         <div className="text-lg font-bold">
-
-        <p className="text-black text-lg">Quantity</p> <button  className="px-3 " onClick={increment}>+</button>{count}<button  className="px-3 text-xl "  onClick={decrement}>-</button>
+          <p className="text-black text-lg">Quantity</p>
+          <button className="px-3" onClick={increment}>+</button>
+          {count}
+          <button className="px-3 text-xl" onClick={decrement}>-</button>
         </div>
 
-            <button
-              onClick={handleAddToCart}
-              className="mt-6 bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-800 hover:to-purple-800 text-white px-6 py-3 rounded-xl shadow-md transition"
-            >
-              Add to Cart
-            </button>
-
-
+        <button
+          onClick={handleAddToCart}
+          className="mt-6 bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-800 hover:to-purple-800 text-white px-6 py-3 rounded-xl shadow-md transition"
+        >
+          Add to Cart
+        </button>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default Page
+export default Page;

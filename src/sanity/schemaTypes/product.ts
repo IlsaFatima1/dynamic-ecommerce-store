@@ -1,5 +1,4 @@
-
-export default {
+const product = {
   name: 'product',
   type: 'document',
   title: 'Product',
@@ -13,8 +12,8 @@ export default {
       name: 'slug',
       type: 'slug',
       title: 'Slug',
-      options :{
-        source :"name"
+      options: {
+        source: 'name'
       }
     },
     {
@@ -39,10 +38,10 @@ export default {
       description: 'Original price before discount'
     },
     {
-      name:'rating',
-      type:'number',
-      title:'Rating',
-      description:'Rating of the product'
+      name: 'rating',
+      type: 'number',
+      title: 'Rating',
+      description: 'Rating of the product'
     },
     {
       name: 'stock',
@@ -79,4 +78,6 @@ export default {
       }
     }
   ]
-};
+}
+
+export default product
